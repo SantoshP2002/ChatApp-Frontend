@@ -2,15 +2,16 @@ import { useContext } from "react";
 import { images } from "../assets";
 import { Button } from "./Button";
 import { ChatContext, AuthContext } from "../contexts";
+import { Link } from "react-router-dom";
 
 const RightSidebar = () => {
   const { selectedUser, messages } = useContext(ChatContext);
   const { logout } = useContext(AuthContext);
 
   // Get All Images from the messages
-  const msgImages = messages
+  const msgImages: string[] = messages
     ?.filter((msg) => msg.image)
-    .map((msg) => msg.image);
+    .map((msg) => msg.image as string);
 
   if (!selectedUser) return null;
 
@@ -32,24 +33,29 @@ const RightSidebar = () => {
         <p className="px-10 mx-auto">{selectedUser.bio}</p>
       </div>
       <hr className="border-[#ffffff50] my-4" />
-      <div className="px-5 text-xs">
-        <p>Media</p>
-        <div className="mt-2 max-h-50 overflow-y-scroll grid grid-cols-2 gap-4 opacity-80">
-          {msgImages?.map((url, index) => (
-            <div
-              key={index}
-              onClick={() => window.open(url, "_blank")}
-              className="cursor-pointer rounded"
-            >
-              <img
-                src={url}
-                className="h-full rounded-md"
-                alt={`Image ${index}`}
-              />
+      {msgImages?.length > 0 && (
+        <div className="px-5 text-xs">
+          <p>Media</p>
+          <div className="mt-2 max-h-50 overflow-y-scroll scroll-smooth pb-10 opacity-80">
+            <div className="columns-2 gap-4">
+              {msgImages?.map((url, index) => (
+                <Link
+                  to={url}
+                  target="_blank"
+                  key={index}
+                  className="cursor-pointer rounded mb-4 block"
+                >
+                  <img
+                    src={url}
+                    className="h-full rounded-md"
+                    alt={`Image ${index}`}
+                  />
+                </Link>
+              ))}
             </div>
-          ))}
+          </div>
         </div>
-      </div>
+      )}
 
       {/* Logout Button  */}
       <Button
