@@ -3,6 +3,7 @@ import { icons, images } from "../assets";
 import Input from "./Input";
 import { useContext, useEffect, useState } from "react";
 import { AuthContext, ChatContext } from "../contexts";
+import useOutsideClick from "../hooks/useOutsideClick";
 
 const Sidebar = () => {
   const {
@@ -14,9 +15,13 @@ const Sidebar = () => {
     setUnseenMessages,
   } = useContext(ChatContext);
   const { logout, onlineUsers } = useContext(AuthContext);
+  const [popupIsOpen, setPopupIsOpen] = useState<boolean>(false);
   const navigate = useNavigate();
   const [input, setInput] = useState<string>("");
 
+  const outSideClickRef = useOutsideClick<HTMLDivElement>(() => {
+    setPopupIsOpen(false);
+  });
   const filteredUsers = input
     ? users.filter((user) =>
         user.fullName.toLowerCase().includes(input.toLowerCase())
@@ -39,24 +44,32 @@ const Sidebar = () => {
       <div className="pb-5">
         <div className="flex justify-between items-center">
           <img src={images.horizontal_logo} alt="logo" className="max-w-40" />
-          <div className="relative py-2 group">
+          <div className="relative py-2" ref={outSideClickRef}>
             <img
               src={icons.menu}
               alt="menu"
+              role="button"
               className="w-5 h-5 cursor-pointer"
+              onClick={() => setPopupIsOpen(!popupIsOpen)}
+              onMouseEnter={() => setPopupIsOpen(true)}
             />
-            <div className="absolute top-full right-0 z-20 w-32 p-5 rounded-md bg-[#282142] border border-gray-500 text-gray-100 hidden group-hover:block">
-              <p
-                onClick={() => navigate("/profile")}
-                className="cursor-pointer text-sm "
+            {popupIsOpen && (
+              <div
+                onMouseLeave={() => setPopupIsOpen(false)}
+                className="absolute top-full right-0 z-20 w-32 p-5 rounded-md bg-[#282142] border border-gray-500 text-gray-100"
               >
-                Edit Profile
-              </p>
-              <hr className="my-2 border-t border-gray-500" />
-              <p onClick={() => logout()} className="cursor-pointer text-sm">
-                Logout
-              </p>
-            </div>
+                <p
+                  onClick={() => navigate("/profile")}
+                  className="cursor-pointer text-sm "
+                >
+                  Edit Profile
+                </p>
+                <hr className="my-2 border-t border-gray-500" />
+                <p onClick={() => logout()} className="cursor-pointer text-sm">
+                  Logout
+                </p>
+              </div>
+            )}
           </div>
         </div>
         {/* Search Bar */}
