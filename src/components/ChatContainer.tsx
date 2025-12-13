@@ -148,7 +148,7 @@ const ChatContainer = () => {
               placeholder: "Send a Message",
             }}
           />
-          <label htmlFor="image w-12 rounded-lg">
+          <label htmlFor="image" className="w-12 rounded-lg">
             <Input
               className="border-none flex items-center justify-center"
               inputProps={{
