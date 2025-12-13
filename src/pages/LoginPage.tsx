@@ -7,7 +7,7 @@ import { FaLock, FaRegUser } from "react-icons/fa";
 import { Button } from "../components/Button";
 import { AuthContext } from "../contexts";
 import { useNavigate } from "react-router-dom";
-import Textarea from "../components/Textarea";
+import Textarea from "../components/TextArea";
 
 const LoginPage = () => {
   const navigate = useNavigate();
