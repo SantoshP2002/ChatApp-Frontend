@@ -8,7 +8,7 @@ import { AuthContext } from "./contexts";
 const App = () => {
   const { authUser, token } = useContext(AuthContext);
   return (
-    <div className="bg-[url('./src/assets/bgImage.svg')] bg-contain">
+    <div className="bg-[url('/images/Background.svg')] bg-contain">
       <Toaster />
       <Routes>
         <Route

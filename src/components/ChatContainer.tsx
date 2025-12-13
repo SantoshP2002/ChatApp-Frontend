@@ -8,7 +8,7 @@ import {
   type MouseEvent,
 } from "react";
 import toast from "react-hot-toast";
-import assets from "../assets/assets";
+import { icons, images } from "../assets";
 import { formatMessageTime } from "../lib/utils";
 import Input from "./Input";
 import { AuthContext, ChatContext } from "../contexts";
@@ -50,7 +50,7 @@ const ChatContainer = () => {
   useEffect(() => {
     if (!selectedUser) return;
     getMessages(selectedUser._id);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedUser]);
 
   useEffect(() => {
@@ -70,7 +70,7 @@ const ChatContainer = () => {
       {/* header */}
       <div className="flex items-center gap-3 py-3 mx-4 border-b border-stone-500">
         <img
-          src={selectedUser.profilePic || assets.avatar_icon}
+          src={selectedUser.profilePic || images.avatar}
           alt=""
           className="w-8 rounded-full"
         />
@@ -84,11 +84,11 @@ const ChatContainer = () => {
         </p>
         <img
           onClick={() => setSelectedUser(null)}
-          src={assets.arrow_icon}
-          alt=""
+          src={icons.arrow}
+          alt="Arrow Icon"
           className="md:hidden max-w-7"
         />
-        <img src={assets.help_icon} alt="" className=" max-w-5" />
+        <img src={icons.help} alt="Help" className="max-w-5" />
       </div>
       {/* Chat area */}
       <div className="flex flex-col h-[calc(100%-120px)] overflow-y-scroll p-3 pb-6">
@@ -120,10 +120,10 @@ const ChatContainer = () => {
               <img
                 src={
                   msg?.senderId === authUser?._id
-                    ? authUser?.profilePic || assets.avatar_icon
-                    : selectedUser?.profilePic || assets.profile_martin
+                    ? authUser?.profilePic || images.avatar
+                    : selectedUser?.profilePic || images.avatar
                 }
-                alt=""
+                alt="Profile Pic"
                 className="w-7 rounded-full"
               />
               <p className="text-gray-300">
@@ -162,7 +162,7 @@ const ChatContainer = () => {
                 left: {
                   icon: (
                     <img
-                      src={assets.gallery_icon}
+                      src={icons.gallery}
                       alt="Send Image"
                       className="w-5 cursor-pointer"
                     />
@@ -174,7 +174,7 @@ const ChatContainer = () => {
         </div>
         <img
           onClick={(e) => handleSendMessage(e)}
-          src={assets.send_button}
+          src={icons.send}
           className="w-7 cursor-pointer"
           alt="Send Message"
         />
@@ -182,7 +182,7 @@ const ChatContainer = () => {
     </div>
   ) : (
     <div className="flex flex-col items-center justify-center gap-2 text-gray-500 bg-white/10 max-md:hidden">
-      <img src={assets.logo_icon} className="max-w-16" alt="Logo" />
+      <img src={icons.logo} className="max-w-16" alt="Logo" />
       <p className="text-lg font-medium text-white">Chat Anytime, Anywhere</p>
     </div>
   );

@@ -1,5 +1,5 @@
 import { useContext } from "react";
-import assets from "../assets/assets";
+import { images } from "../assets";
 import { Button } from "./Button";
 import { ChatContext, AuthContext } from "../contexts";
 
@@ -22,7 +22,7 @@ const RightSidebar = () => {
     >
       <div className="pt-16 flex flex-col items-center gap-2 text-xs font-light mx-auto">
         <img
-          src={selectedUser?.profilePic || assets.avatar_icon}
+          src={selectedUser?.profilePic || images.avatar}
           className="w-20 aspect-square rounded-full"
           alt="Profile Pic"
         />

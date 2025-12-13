@@ -3,7 +3,7 @@ import Input from "../components/Input";
 import { useNavigate } from "react-router-dom";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import type { ProfileFormInputs } from "../types";
-import assets from "../assets/assets";
+import { icons, images } from "../assets";
 import { FaRegUser } from "react-icons/fa";
 import { Button } from "../components/Button";
 import { AuthContext } from "../contexts";
@@ -87,7 +87,7 @@ const ProfilePage = () => {
                 src={
                   selectedImage
                     ? URL.createObjectURL(selectedImage)
-                    : assets.avatar_icon
+                    : images.avatar
                 }
                 alt="profile"
                 className={`w-12 h-12 ${selectedImage && "rounded-full"}`}
@@ -132,7 +132,7 @@ const ProfilePage = () => {
           src={
             selectedImage
               ? URL.createObjectURL(selectedImage)
-              : authUser?.profilePic || assets.logo_icon
+              : authUser?.profilePic || icons.logo
           }
           className="max-w-44 aspect-square rounded-full mx-10 max-sm:mt-10"
           alt="profile"

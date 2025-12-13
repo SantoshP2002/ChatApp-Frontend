@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import assets from "../assets/assets";
+import { icons, images } from "../assets";
 import Input from "./Input";
 import { useContext, useEffect, useState } from "react";
 import { AuthContext, ChatContext } from "../contexts";
@@ -38,10 +38,10 @@ const Sidebar = () => {
     >
       <div className="pb-5">
         <div className="flex justify-between items-center">
-          <img src={assets.logo} alt="logo" className="max-w-40" />
+          <img src={images.horizontal_logo} alt="logo" className="max-w-40" />
           <div className="relative py-2 group">
             <img
-              src={assets.menu_icon}
+              src={icons.menu}
               alt="menu"
               className="w-5 h-5 cursor-pointer"
             />
@@ -70,9 +70,7 @@ const Sidebar = () => {
           }}
           icons={{
             left: {
-              icon: (
-                <img src={assets.search_icon} alt="Search" className="w-4" />
-              ),
+              icon: <img src={icons.search} alt="Search" className="w-4" />,
             },
           }}
         />
@@ -96,7 +94,7 @@ const Sidebar = () => {
               }`}
             >
               <img
-                src={user?.profilePic || assets.avatar_icon}
+                src={user?.profilePic || images.avatar}
                 alt="Profile Pic"
                 className="w-8.75 aspect-square rounded-full"
               />
