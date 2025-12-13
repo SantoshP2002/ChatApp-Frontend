@@ -124,7 +124,7 @@ const ChatContainer = () => {
                     : selectedUser?.profilePic || images.avatar
                 }
                 alt="Profile Pic"
-                className="w-7 rounded-full"
+                className="w-7 h-7 rounded-full"
               />
               <p className="text-gray-300">
                 {formatMessageTime(msg?.createdAt)}
